@@ -1,9 +1,9 @@
 import { Router } from 'express';
-import { register, login } from '../controllers/authController';
+import { login } from '../controllers/authController';
 
 const router = Router();
 
-router.post('/register', register);
+// Only login route
 router.post('/login', login);
 
 export default router;

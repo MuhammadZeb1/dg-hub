@@ -20,6 +20,13 @@ export const setupDatabase = async () => {
             image_url VARCHAR(255)
         );
     `;
+    const createUsersTable = `
+    CREATE TABLE IF NOT EXISTS users (
+        id INT PRIMARY KEY AUTO_INCREMENT,
+        email VARCHAR(255) UNIQUE NOT NULL,
+        password VARCHAR(255) NOT NULL
+    );
+`;
 
     const createPartnersTable = `
         CREATE TABLE IF NOT EXISTS partners (
@@ -57,6 +64,7 @@ const createApplicationsTable = `
 await pool.query(createApplicationsTable);
 
     try {
+        await pool.query(createUsersTable);
         await pool.query(createMembersTable);
         await pool.query(createPartnersTable);
         await pool.query(createJobsTable);

@@ -1,6 +1,15 @@
 import pool from '../config/db';
 
 export const JobModel = {
+
+    getById: async (id: number) => {
+        const [rows]: any = await pool.query(
+            'SELECT * FROM jobs WHERE id = ?',
+            [id]
+        );
+
+        return rows;
+    },
     getAll: async () => {
         const [rows] = await pool.query('SELECT * FROM jobs');
         return rows;
